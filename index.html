@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المجموع الكلي فقط</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#2563eb"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="كشف درجات عربي للمدرس: فصول، أسماء الطلاب، درجة أسبوعية واحدة من 40، ومجموع كلي محسوب من كل الأسابيع.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--text:#1c2430;--muted:#6b7686;--line:#e2e6ec;--accent:#2563eb;--abs:#dc2626;--absbg:#fee2e2;--ok:#16a34a;--okbg:#dcfce7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141a;--card:#1a2029;--text:#e8ecf2;--muted:#93a0b2;--line:#2b3340;--accent:#60a5fa;--abs:#f87171;--absbg:#3b1d1f;--ok:#4ade80;--okbg:#14301f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141a;--card:#1a2029;--text:#e8ecf2;--muted:#93a0b2;--line:#2b3340;--accent:#60a5fa;--abs:#f87171;--absbg:#3b1d1f;--ok:#4ade80;--okbg:#14301f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:6px 0 4px}
+p.sub{margin:0 0 12px;color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:6px;border-bottom:1px solid var(--line);text-align:center;font-size:14px}
+th{position:sticky;top:0;background:var(--card);font-size:12px;color:var(--muted)}
+td.n{width:36px;color:var(--muted)}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+input[type=date]{font-size:12px;padding:4px}
+.tg{width:100%;min-width:52px;border:0;border-radius:8px;padding:7px 4px;font:inherit;font-size:13px;font-weight:600;background:var(--okbg);color:var(--ok);cursor:pointer}
+.tg.a{background:var(--absbg);color:var(--abs)}
+.g{font-weight:700;width:56px}
+.g.z{color:var(--abs)}
+input[type=number]{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.gi{width:60px;text-align:center;font-weight:700;padding:5px 2px!important}
+.gi.m{border-color:var(--accent)}
+.gi.z{color:var(--abs)}
+button.b{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+button.p{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.dg{color:var(--abs);border-color:var(--abs)}
+button.del{font:inherit;font-size:11px;border:0;background:none;color:var(--abs);cursor:pointer;padding:2px 0;margin-top:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.row input[type=text]{flex:1;min-width:140px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tab{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+h2{font-size:16px;margin:0 0 8px}
+.item{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.item:last-child{border:0}
+.item b{color:var(--abs)}
+.dt{display:inline-block;background:var(--absbg);color:var(--abs);border-radius:6px;padding:1px 8px;margin:2px 0 0 4px;font-size:12px}
+.empty{color:var(--muted);font-size:14px}
+details summary{cursor:pointer;font-weight:600;font-size:14px}
+textarea{min-height:110px;margin-top:8px}
+.lbl{font-size:12px;color:var(--muted);margin-bottom:2px}
+</style>
+</head>
+<body><main>
+<h1>المجموع الكلي فقط</h1>
+<p class="sub">أسابيع تزودها براحتك، والمجموع الكلي من كل الأسابيع</p>
+<div class="card"><div class="tabs" id="tabs"></div>
+<div class="row"><input type="text" id="newName" placeholder="اسم فصل جديد، مثال: 1 / 7"><button class="b p" id="addCls">+ إضافة فصل</button></div></div>
+<div class="card">
+<div class="lbl">اسم الفصل</div>
+<div class="row" style="margin-top:0"><input type="text" id="clsName"><button class="b dg" id="delCls">حذف الفصل</button></div>
+<div class="row"><label class="lbl">هقسم المجموع على <input type="number" id="dv" min="1" step="any" inputmode="decimal" style="width:90px" placeholder="تلقائي"></label></div>
+<div class="lbl">المجموع الكلي = مجموع الأسابيع ÷ الرقم اللي تكتبه (لو فاضي ÷ عدد الأسابيع المسجلة)، وبحد أقصى 40.</div>
+</div>
+<div class="card"><div class="tabs" id="weeks"></div><div class="row" style="margin-bottom:10px"><button class="b p" id="addW">+ إضافة أسبوع</button><button class="b dg" id="delW">حذف آخر أسبوع</button></div><details id="exb" style="margin-bottom:10px"><summary>مربع الأعذار المرضية</summary>
+<div class="lbl">كل سطر: رقم الطالب ثم عدد أسابيع العذر، مثال: 1 1 يعني الطالب رقم 1 عذر أسبوع. (0 يلغي العذر)</div><textarea id="exTxt" placeholder="1 1"></textarea><div class="row"><button class="b p" id="exLoad">تسجيل الأعذار</button><span class="lbl" id="exMsg"></span></div><div class="lbl" id="exList"></div></details><h2 id="wt"></h2><details id="imp" style="margin-bottom:10px"><summary>لصق درجات الأسبوع مرة واحدة</summary>
+<div class="lbl">كل سطر: رقم الطالب ثم المجموع من 40</div><textarea id="bulk" placeholder="1 37"></textarea><div class="row"><button class="b p" id="load">إدخال الدرجات</button><span class="lbl" id="msg"></span></div></details><div class="wrap"><table id="tbl"></table></div>
+<div class="row"><button class="b dg" id="reset">مسح درجات الأسبوع</button><button class="b dg" id="resetAll">مسح درجات كل الأسابيع</button></div></div>
+<div class="card"><h2>نسخة احتياطية</h2><div class="row"><button class="b p" id="bk">حفظ نسخة</button><label class="b">استرجاع نسخة<input type="file" id="rs" accept=".json,application/json" hidden></label><span class="lbl" id="bkMsg"></span></div></div>
+</main>
+<script>
+(function(){
+var N=50,KEY="grades_all_v1",MAX=[20,10,10],st;
+function el(i){return document.getElementById(i)}
+function mk(n){var c={name:n,mul:1,s:[]};for(var i=0;i<N;i++){var w=[];for(var j=0;j<15;j++)w.push(["","",""]);c.s.push({n:"",m:"",w:w})}return c}
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!st.classes)st={cur:0,classes:[mk("فصل 1")]};
+var wk=0,PN=["التقييم","الأداء المنزلي","السلوك والغياب","المجموع الكلي"];
+st.classes.forEach(function(k){k.s.forEach(function(p){if(!p.w){p.w=[];for(var i=0;i<15;i++)p.w.push(["","",""]);if(p.g){p.w[0]=p.g;delete p.g}}})});
+function c(){return st.classes[st.cur]}
+function W(){return c().s[0].w.length}
+function S(){return c().sel||[1,1,1]}
+function full(){return S().every(Boolean)}
+function D(){return c().div3||1}
+function mxT(){return 40}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function r(x){return Math.round(x*100)/100}
+function esc(s){return String(s).replace(/[&<>"]/g,function(k){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[k]})}
+function sum(g){return g.every(function(v){return v===""})?"":r(g.reduce(function(a,v){return a+(+v||0)},0))}
+function done(p){return p.w.map(sum).filter(function(v){return v!==""})}
+function avg(p,j){var d=done(p).length;return d?r(p.w.reduce(function(a,g){return a+(+g[j]||0)},0)/((j?c().div2:c().div)||15)):""}
+function rec(){var n=0;for(var j=0;j<W();j++)if(c().s.some(function(q){return sum(q.w[j])!==""}))n++;return n}
+function total(p){var d=done(p);return d.length?r(Math.min(40,d.reduce(function(a,v){return a+v},0)/(p.ex?Math.max(1,(c().div||rec())-p.ex):(c().div||d.length)))):"";}
+function tabs(){el("tabs").innerHTML=st.classes.map(function(k,i){return '<button class="tab'+(i===st.cur?' on':'')+'" data-t="'+i+'">'+esc(k.name||"بدون اسم")+'</button>'}).join("")}
+function upd(i){var p=c().s[i];el("t"+i).textContent=total(p)}
+function render(){
+ tabs();el("clsName").value=c().name;el("dv").value=c().div||"";
+ if(wk>W())wk=W();var all=wk===W(),h="";
+ for(var k=0;k<=W();k++)h+='<button class="tab'+(k===wk?' on':'')+'" data-w="'+k+'">'+(k<W()?"أسبوع "+(k+1):"المجموع")+'</button>';
+ el("weeks").innerHTML=h;
+ el("wt").textContent=all?"المجموع الكلي":"أسبوع "+(wk+1);
+ el("reset").hidden=all;el("imp").hidden=all;
+ h='<thead><tr><th>رقم الطالب</th>'+(all?'<th>عذر مرضي<br>كام أسبوع؟</th>':'<th>مجموع الأسبوع<br>من 40</th>')+'<th>المجموع الكلي<br>من 40</th></tr></thead><tbody>';
+ c().s.forEach(function(p,i){
+  h+='<tr><td class="n">'+(i+1)+'</td>';
+  if(all)h+='<td><input type="number" class="gi'+(p.ex?' m':'')+'" min="0" step="1" inputmode="numeric" data-x="'+i+'" value="'+(p.ex||"")+'" placeholder="0"></td><td class="g" id="t'+i+'">'+total(p)+'</td>';
+  else h+='<td><input type="number" class="gi" min="0" max="40" step="any" inputmode="decimal" data-i="'+i+'" value="'+sum(p.w[wk])+'"></td><td class="g" id="t'+i+'"></td>';
+  h+='</tr>';
+ });
+ el("tbl").innerHTML=h+"</tbody>";
+ var L=[];c().s.forEach(function(p,i){if(p.ex)L.push("رقم "+(i+1)+": "+p.ex)});el("exList").textContent=L.length?"الأعذار المسجلة (بالأسابيع): "+L.join(" ، "):"";
+ for(var i=0;i<N;i++)upd(i);
+}
+function twice(b,t,fn){if(b.dataset.a){delete b.dataset.a;b.textContent=t;fn()}else{b.dataset.a=1;b.textContent="اضغط تاني للتأكيد";setTimeout(function(){delete b.dataset.a;b.textContent=t},3000)}}
+el("weeks").onclick=function(e){var w=e.target.dataset.w;if(w===undefined)return;wk=+w;render()};
+el("tabs").onclick=function(e){var t=e.target.dataset.t;if(t===undefined)return;st.cur=+t;save();render()};
+el("addCls").onclick=function(){var n=el("newName").value.trim();if(!n){el("newName").focus();return}st.classes.push(mk(n));st.cur=st.classes.length-1;el("newName").value="";save();render()};
+el("clsName").oninput=function(){c().name=this.value;save();tabs()};
+el("dv").onchange=function(){var v=parseFloat(this.value);c().div=v>0?v:null;save();render()};
+el("load").onclick=function(){var ok=0,bad=[];
+ el("bulk").value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).replace(/٫/g,".").split("\n").forEach(function(l){
+  if(!l.trim())return;var a=l.trim().split(/[\s,،]+/),i=+a[0]-1,v=a[1];
+  if(a.length!==2||!c().s[i]||!(+v>=0&&+v<=40)){bad.push(l);return}
+  c().s[i].w[wk]=[String(+v),"",""];ok++});
+ save();render();el("bulk").value=bad.join("\n");el("msg").textContent="اتسجل "+ok+" طالب"+(bad.length?"، وفيه "+bad.length+" سطر راجعهم":"")};
+el("exLoad").onclick=function(){var ok=0,bad=[];
+ el("exTxt").value.replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).split("\n").forEach(function(l){
+  if(!l.trim())return;var a=l.trim().split(/[\s,،]+/),i=+a[0]-1,v=+a[1];
+  if(a.length!==2||!c().s[i]||!(v>=0&&v===Math.floor(v))){bad.push(l);return}
+  c().s[i].ex=v||null;ok++});
+ save();render();el("exTxt").value=bad.join("\n");el("exMsg").textContent="اتسجل "+ok+" طالب"+(bad.length?"، وفيه "+bad.length+" سطر راجعهم":"")};
+el("addW").onclick=function(){c().s.forEach(function(p){p.w.push(["","",""])});wk=W()-1;save();render()};
+el("delW").onclick=function(){if(W()<2)return;twice(this,"حذف آخر أسبوع",function(){c().s.forEach(function(p){p.w.pop()});save();render()})};
+el("delCls").onclick=function(){var b=this;if(st.classes.length<2){b.textContent="لازم يفضل فصل واحد";setTimeout(function(){b.textContent="حذف الفصل"},1800);return}twice(b,"حذف الفصل",function(){st.classes.splice(st.cur,1);st.cur=0;save();render()})};
+el("resetAll").onclick=function(){twice(this,"مسح درجات كل الأسابيع",function(){c().s.forEach(function(p){p.w=p.w.map(function(){return["","",""]});p.m=""});save();render()})};
+el("reset").onclick=function(){twice(this,"مسح درجات الأسبوع",function(){c().s.forEach(function(p){p.w[wk]=["","",""]});save();render()})};
+el("tbl").addEventListener("input",function(e){
+ var x=e.target,d=x.dataset;if(d.x!==undefined){var n=parseFloat(x.value);c().s[+d.x].ex=n>0?n:null;x.classList.toggle("m",n>0);upd(+d.x);save();return}if(d.i===undefined)return;var v=x.value;
+ if(v!==""){v=Math.min(40,Math.max(0,+v));if(v!==+x.value)x.value=v;v=String(v)}
+ c().s[+d.i].w[wk]=[v,"",""];upd(+d.i);save();
+});
+el("bk").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(st)],{type:"application/json"}));a.download="grades-backup.json";a.click()};
+el("rs").onchange=function(){var f=this.files[0],x=this;if(!f)return;var R=new FileReader();R.onload=function(){try{var d=JSON.parse(R.result);if(!d.classes||!d.classes.length||!d.classes[d.cur])throw 0;var old=st;st=d;try{wk=0;render()}catch(e){st=old;render();throw e}save();el("bkMsg").textContent="اترجعت النسخة"}catch(e){el("bkMsg").textContent="الملف ده مش نسخة احتياطية صحيحة"}x.value=""};R.readAsText(f)};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+render();
+})();
+</script>
+</body></html>
